@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function hasFarmAccess(farmId) {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/farms/$(farmId)/members/$(request.auth.uid));
+    }
+
+    match /users/{userId}/farms/{farmId} {
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    match /farms/{farmId} {
+      allow create: if isSignedIn();
+      allow read, update: if hasFarmAccess(farmId);
+
+      match /members/{userId} {
+        allow create: if isSignedIn() && request.auth.uid == userId;
+        allow read: if isSignedIn() && request.auth.uid == userId;
+      }
+
+      match /animals/{animalId} {
+        allow read, write: if hasFarmAccess(farmId);
+      }
+
+      match /milkRecords/{recordId} {
+        allow read, write: if hasFarmAccess(farmId);
+      }
+    }
+  }
+}

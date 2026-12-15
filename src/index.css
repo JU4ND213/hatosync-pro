@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.farmer-mode {
+  font-size: 112%;
+  background-color: #ffffff;
+}
+
+.farmer-mode button,
+.farmer-mode select,
+.farmer-mode input[type="text"],
+.farmer-mode input[type="number"],
+.farmer-mode input[type="date"] {
+  min-height: 48px;
+}
+
+.farmer-mode .farmer-card {
+  border-width: 2px;
+  border-color: #cbd5e1;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
