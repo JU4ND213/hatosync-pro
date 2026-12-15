@@ -137,7 +137,7 @@ export function DashboardPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
         <div className="farmer-card rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
           <div className="mb-2 flex items-center justify-between text-xs font-semibold text-slate-500">
             <span>{isBeefFarm ? 'PESO PROMEDIO' : 'PRODUCCIÓN HOY'}</span>
@@ -211,7 +211,7 @@ export function DashboardPage() {
           </div>
         </div>
 
-        <div className="farmer-card rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="farmer-card col-span-2 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:col-span-1">
           <div className="mb-2 flex items-center justify-between text-xs font-semibold text-slate-500">
             <span>HATO ACTIVO</span>
             <span className="rounded-lg bg-slate-100 p-1.5 text-slate-700">

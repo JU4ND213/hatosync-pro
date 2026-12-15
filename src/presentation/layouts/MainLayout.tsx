@@ -56,7 +56,7 @@ export function MainLayout({ user, farms, farmsLoaded, onCreateFarm }: MainLayou
   return (
     <div
       className={
-        'flex min-h-screen flex-col pb-20 lg:flex-row lg:pb-0 ' +
+        'flex min-h-screen flex-col pb-nav-safe lg:flex-row lg:pb-0 ' +
         (fieldMode ? 'farmer-mode bg-white' : 'bg-slate-50')
       }
     >
@@ -125,7 +125,7 @@ export function MainLayout({ user, farms, farmsLoaded, onCreateFarm }: MainLayou
       <div className="flex min-h-screen w-full flex-1 flex-col overflow-x-hidden lg:pl-64">
         <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 px-4 py-3 shadow-sm backdrop-blur lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex min-w-[220px] flex-1 items-center gap-2.5">
+            <div className="flex min-w-0 flex-1 items-center gap-2.5">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-900 text-emerald-400 lg:hidden">
                 <Sprout className="h-5 w-5" />
               </div>
@@ -242,7 +242,7 @@ export function MainLayout({ user, farms, farmsLoaded, onCreateFarm }: MainLayou
         </main>
       </div>
 
-      <nav className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-slate-200 bg-white px-1 py-1.5 shadow-[0_-4px_12px_rgba(0,0,0,0.05)] lg:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-slate-200 bg-white px-1 pt-1.5 pb-safe shadow-[0_-4px_12px_rgba(0,0,0,0.05)] lg:hidden">
         {NAV_ITEMS.map(({ to, shortLabel, icon: Icon }) => (
           <NavLink
             key={to}

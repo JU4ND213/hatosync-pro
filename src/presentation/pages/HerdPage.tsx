@@ -99,11 +99,11 @@ export function HerdPage() {
             className="w-full rounded-xl border border-slate-200 py-2 pr-4 pl-10 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
           />
         </div>
-        <div className="flex gap-2">
+        <div className="grid grid-cols-2 gap-2 md:flex">
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700 md:w-auto"
           >
             <option value="Todos">Todos los estados</option>
             <option value="En Ordeño">En Ordeño</option>
@@ -116,7 +116,7 @@ export function HerdPage() {
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700 md:w-auto"
           >
             <option value="Todos">Tipo: Todos</option>
             <option value="Leche">Leche</option>

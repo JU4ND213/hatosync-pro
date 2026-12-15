@@ -7,22 +7,55 @@
   }
 }
 
+/* Evita zoom automático en Safari iOS al tocar campos de formulario */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Respeto de zona segura inferior en iPhone y Android con gestos */
+.pb-safe {
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+}
+
+.pb-nav-safe {
+  padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+}
+
+/* Modo Campo real: botones altos, texto ampliado y mayor contraste */
 .farmer-mode {
-  font-size: 112%;
   background-color: #ffffff;
 }
 
-.farmer-mode button,
-.farmer-mode select,
-.farmer-mode input[type="text"],
-.farmer-mode input[type="number"],
-.farmer-mode input[type="date"] {
-  min-height: 48px;
+.farmer-mode main button,
+.farmer-mode main select,
+.farmer-mode main input[type="text"],
+.farmer-mode main input[type="number"],
+.farmer-mode main input[type="date"] {
+  min-height: 52px;
+  font-size: 1.05rem !important;
+}
+
+.farmer-mode main label,
+.farmer-mode main p {
+  font-size: 1rem;
+}
+
+.farmer-mode main h2 {
+  font-size: 1.75rem;
+}
+
+.farmer-mode main h3 {
+  font-size: 1.2rem;
 }
 
 .farmer-mode .farmer-card {
   border-width: 2px;
-  border-color: #cbd5e1;
+  border-color: #94a3b8;
+  padding: 1.15rem !important;
 }
 
 .no-scrollbar::-webkit-scrollbar {
